@@ -1,72 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
 <head>
-<script src="./mini-coi.js"></script>
-<title>Calculator</title>
-<meta name="description" content="A simple calculator made with Python in HTML.">
-<link rel="stylesheet" href="white-terminal.css">
-<link rel="stylesheet" href="https://pyscript.net/releases/2026.7.1/core.css">
-<script type="module" src="https://pyscript.net/releases/2026.7.1/core.js"></script>
-<link rel="icon" type="img/png" href="calculator.png">
+  <title>Calculator</title>
+  <link rel="icon" type="png/image" href="https://tse2.mm.bing.net/th/id/OIP.7Il5p9iqTkfL9njjWaajoAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="calculator.css">
 </head>
-<body>
-<script type="py" terminal worker>
-import time
+<body class="p-4" style="max-width: 250px">
 
-def slow_print(text, delay=0.03):
-    for char in text:
-        print(char, end="", flush=True)
-        time.sleep(delay)
-    print()
+  <input id="box" class="form-control mb-2" readonly>
 
-def slow_input(prompt, delay=0.03):
-    return input(prompt)
-
-
-slow_print("Welcome to Calculator Python Edition")
-
-while True:
-    try:
-        count = int(slow_input("How many numbers? "))
-
-        if count < 1:
-            slow_print("Please enter at least 1 number")
-            continue
-
-        numbers = []
-        for i in range(count):
-            number = float(slow_input(f"Enter number {i + 1}: "))
-            numbers.append(number)
-
-        op = slow_input("Choose an operation (+  -  *  /): ")
-
-        if op not in ["+", "-", "*", "/"]:
-            slow_print("That is not a valid operation")
-        else:
-            answer = numbers[0]
-            for n in numbers[1:]:
-                if op == "+":
-                    answer = answer + n
-                elif op == "-":
-                    answer = answer - n
-                elif op == "*":
-                    answer = answer * n
-                elif op == "/":
-                    answer = answer / n
-
-            slow_print(f"The answer is: {answer}")
-
-    except ValueError:
-        slow_print("That is not a valid number")
-    except ZeroDivisionError:
-        slow_print("You can't divide by zero")
-
-    again = slow_input("Do you want to try again? (yes/no): ").lower()
-    if again not in ["yes", "y"]:
-        slow_print("Thank you for using Calculator Python Edition")
-        slow_print("Goodbye!")
-        break
-
-</script>
+  <button class="btn btn-dark" onclick="add('9')">9</button>
+  <button class="btn btn-dark" onclick="add('8')">8</button>
+  <button class="btn btn-dark" onclick="add('7')">7</button>
+  <br>
+  <button class="btn btn-dark" onclick="add('6')">6</button>
+  <button class="btn btn-dark" onclick="add('5')">5</button>
+  <button class="btn btn-dark" onclick="add('4')">4</button>
+  <br>
+  <button class="btn btn-dark" onclick="add('3')">3</button>
+  <button class="btn btn-dark" onclick="add('2')">2</button>
+  <button class="btn btn-dark" onclick="add('1')">1</button>
+  <br>
+  <button class="btn btn-dark" onclick="add('0')">0</button>
+  <button class="btn btn-warning" onclick="add('-')">-</button>
+  <button class="btn btn-warning" onclick="add('+')">+</button>
+  <br>
+  
+  <button class="btn btn-warning" onclick="add('*')">x</button>
+  <button class="btn btn-warning" onclick="add('/')">÷</button>
+  <button class="btn btn-success" onclick="box.value = eval(box.value)">=</button>
+  <br>
+  <button class="btn btn-danger" ondblclick="box.value = ''">C</button>
+  <script src="calculator.js"></script>
 </body>
 </html>
